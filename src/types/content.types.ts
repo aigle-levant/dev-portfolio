@@ -207,6 +207,18 @@ export interface About extends BasePageConfig {
       }>;
     }>;
   };
+  achievements: {
+    display: boolean;
+    title: string;
+    experiences: Array<{
+      title: string;
+      description: Array<{
+        awarder: string;
+        details: string;
+        project: string;
+      }>;
+    }>;
+  };
 }
 
 /**

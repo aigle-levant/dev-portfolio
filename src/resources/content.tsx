@@ -290,6 +290,32 @@ const about: About = {
       },
     ],
   },
+  achievements: {
+    display: true, // set to false to hide this section
+    title: "Achievements",
+    experiences: [
+      {
+        title: "Hackathon Finalist",
+        description: [
+          {
+            awarder: "Airothon 2025",
+            details: "Top 5% of 220+ teams.",
+            project: "Hirehunter",
+          },
+        ],
+      },
+      {
+        title: "Hackathon Winner",
+        description: [
+          {
+            awarder: "NiralVerse 2k25",
+            details: "Gold medalist out of 20+ individuals who participated.",
+            project: "Voile",
+          },
+        ],
+      },
+    ],
+  },
 };
 
 const blog: Blog = {
