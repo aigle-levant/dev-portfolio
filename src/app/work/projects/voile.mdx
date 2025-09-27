@@ -1,0 +1,104 @@
+---
+title: "Making Voile"
+publishedAt: "2025-26-09"
+summary: "How I built Voile after 2 failed projects."
+images:
+  - "/images/projects/project-01/voile.png"
+  - "/images/projects/project-01/image-03.jpg"
+team:
+  - name: "Prajanya Subramanian"
+    role: "Full-Stack Developer"
+    avatar: "/images/avatar.jpg"
+    linkedin: "https://www.linkedin.com/in/prajanya-subramanian/"
+link: "https://voile-fashion.vercel.app/"
+---
+
+## Overview
+
+[Voile](https://voile-fashion.vercel.app/) is a modern, minimalistic fashion gallery web application that curates luxurious fashion items from MET API.
+
+It boasts a sleek design with a scalable back-end.
+
+## Problem
+
+- Fashion museum APIs are often scattered and there's no common place to view them altogether.
+- Users want a clean and organized way to explore historical trends in art and fashion.
+
+## Theme
+
+- Primary colours used: Tailwind's `bg-zinc-950` and `text-zinc-50`, inverted for theme change.
+
+### Inspirations
+
+![Alt Text](/atelier-london.png)
+Atelier London | Hello Comrade: Hero Section
+
+![Alt Text](/ysl.png)
+Yves Saint-Laurent: Animated Landing page
+
+![Alt Text](/amazon.png)
+Amazon: Filtering, sorting, product gallery UI
+
+![Alt Text](/filter.png)
+Yves Saint-Laurent: Filter UI
+
+### Typography
+
+- Body: [Switzer](https://www.fontshare.com/fonts/switzer)
+- Landing page: Bebas Neue + Special Elite
+- Sections: Besley
+
+### Images and Videos
+
+- Most of the images were fetched from Unsplash.
+- Videos are taken from Pexels.
+
+### Animations
+
+- Library used: Swiper.js
+- Vertical version of [effect-creative](https://swiperjs.com/demos#effect-creative) is used for landing page.
+
+## Back-end Infrastructure
+
+### Caching
+
+- SSR with Next.js for fast page loads
+- Minimizes repeated data fetching
+
+### Data Storage
+
+- Supabase tables for items and collections
+- Row-Level Security (RLS) for safe access
+- Item images served from S3 storage.
+
+### Data Synchronization
+
+- Vercel serverless CRON job triggers Supabase edge function regularly.
+- Fetches items from MET API, transforms them to match schema, and updates the database.- - - Handles 80 requests/sec via rate-limiting in the API portion of Next.js.
+
+### Authentication
+
+- Supabase Auth for plug-and-play login
+- Integrated with Shadcn UI
+- MFA via email and built-in form validation
+
+## User Flow
+
+![Alt Text](/diagram.drawio.png)
+
+## Challenges Faced
+
+### Fetching from MET API
+
+- API rate limits at 80 req. / sec required careful handling so as to not encounter errors.
+- Data received sometimes lacked images and other details. Filtering had to be done using edge function.
+
+### Collections
+
+- Pinterest-style masonry layout was tricky
+- Needed responsive, performant solution.
+
+### Filtering / Sorting
+
+- Filtering based on both seed data and MET API tags, inspired from Amazon.
+- Sorting by user preferences without lag.
